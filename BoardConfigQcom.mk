@@ -379,8 +379,8 @@ else ifneq ($(filter $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
 else ifneq ($(filter $(UM_5_10_FAMILY),$(TARGET_BOARD_PLATFORM)),)
     QCOM_HARDWARE_VARIANT := sm8450
 else ifneq ($(filter $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
-    ifeq ($(TARGET_KERNEL_VERSION),5.15)
-        QCOM_HARDWARE_VARIANT := sm6225-5.15
+    ifneq ($(filter kona lito bengal,$(TARGET_BOARD_PLATFORM)),)
+        QCOM_HARDWARE_VARIANT := sm8250-5.15
     else
         QCOM_HARDWARE_VARIANT := sm8550
     endif
